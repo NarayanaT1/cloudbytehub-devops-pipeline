@@ -1,0 +1,34 @@
+name: Deploy to AWS
+
+
+on:
+push:
+branches: [ main ]
+
+
+jobs:
+build-and-deploy:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout code
+uses: actions/checkout@v3
+
+
+- name: Build with Maven
+run: mvn clean package
+
+
+- name: Deploy via Terraform
+run: |
+cd iac/
+terraform init
+terraform apply -auto-approve
+
+
+- name: Health Check
+run: python scripts/health_check.py
+
+
+- name: AI-based Decision
+if: failure()
+run: python scripts/ai_decision.py

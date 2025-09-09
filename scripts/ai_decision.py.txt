@@ -1,0 +1,16 @@
+# ai_decision.py
+import openai
+openai.api_key = os.getenv("OPENAI_KEY")
+
+
+response = openai.ChatCompletion.create(
+model="gpt-4",
+messages=[
+{"role": "system", "content": "You're a DevOps expert."},
+{"role": "user", "content": "Should we rollback if error_rate > 5%?"}
+]
+)
+
+
+action = response['choices'][0]['message']['content']
+print("AI Decision:", action)
